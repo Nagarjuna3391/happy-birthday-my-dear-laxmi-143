@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>create code my bestie</title>
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: #111a2e;
+      --accent: #ff7aa2;
+      --accent-2: #ffd166;
+      --cream: #ffe9d6;
+      --cake1:#f7b7a3;
+      --cake2:#fcd5ce;
+      --cake3:#ffe5ec;
+      --choco:#7d5a50;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #1a2550 0%, #0b1220 60%, #070b14 100%);
+      color:#e9efff; display:grid; place-items:center; overflow-x:hidden;
+    }
+    .wrap{width:100%;max-width:980px;padding:24px}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08); border-radius:24px; padding:28px; box-shadow:var(--shadow);
+    }
+    h1{margin:0 0 6px;font-weight:800;letter-spacing:.3px}
+    p.sub{margin:0 0 18px;opacity:.8}
+    .stage{position:relative; height:380px; display:grid; place-items:end center;}
+
+    /* Cake */
+    .cake{ position:relative; width:420px; height:200px; display:grid; place-items:end center;}
+    .layer{ position:absolute; left:50%; transform:translateX(-50%); border-radius:26px; box-shadow: inset 0 -6px 0 rgba(0,0,0,.08), 0 8px 20px rgba(0,0,0,.25); }
+    .layer.bottom{ width:420px; height:110px; background:linear-gradient(180deg,var(--cake1),var(--cake2)); bottom:0; }
+    .layer.mid{ width:340px; height:90px; background:linear-gradient(180deg,var(--cake2),var(--cake3)); bottom:70px; }
+    .layer.top{ width:260px; height:70px; background:linear-gradient(180deg,var(--cream),#fff0); bottom:130px; }
+    .icing{ position:absolute; left:50%; transform:translateX(-50%); width:280px; height:24px; background:var(--cream); bottom:160px; border-radius:14px; box-shadow:0 6px 0 rgba(0,0,0,.06) inset; }
+    .plate{ position:absolute; bottom:-8px; width:520px; height:18px; background:linear-gradient(180deg,#e5e7eb,#cfd4dc); border-radius:40px; box-shadow:0 10px 20px rgba(0,0,0,.4);}
+
+    /* Candles */
+    .candles{ position:absolute; bottom:190px; left:50%; transform:translateX(-50%); width:260px; display:flex; justify-content:space-between; }
+    .candle{ position:relative; width:18px; height:70px; background:repeating-linear-gradient( 45deg, #ffd1dc 0 10px, #ff8fab 10px 20px ); border-radius:6px; box-shadow:0 4px 10px rgba(0,0,0,.25);}
+    .candle:nth-child(2){ background:repeating-linear-gradient( 45deg, #c0eaff 0 10px, #87c6ff 10px 20px );}
+    .candle:nth-child(3){ background:repeating-linear-gradient( 45deg, #c7f9cc 0 10px, #80ed99 10px 20px );}
+    .wick{ position:absolute; top:-10px; left:50%; transform:translateX(-50%); width:2px; height:12px; background:#222; border-radius:2px;}
+
+    /* Flame */
+    .flame{ position:absolute; top:-30px; left:50%; transform:translateX(-50%); width:14px; height:22px; background:radial-gradient(60% 60% at 50% 60%, #fff8 0%, #fff0 70%), radial-gradient(60% 60% at 50% 40%, #fff 0%, #fff0 60%),
+             radial-gradient(60% 60% at 50% 80%, #ffd166 0%, #ff9900 70%);
+      border-radius:8px 8px 12px 12px; filter: drop-shadow(0 0 10px #ffb703) drop-shadow(0 0 20px #ffd166); opacity:0; transform-origin:50% 100%;}
+
+    /* Lit animation */
+    .lit .flame{ opacity:1; animation: flicker .18s infinite alternate ease-in-out, dance 1.6s infinite ease-in-out; }
+    @keyframes flicker{ from{ transform:translateX(-50%) scaleY(1.05);} to{ transform:translateX(-50%) scaleY(.9);} }
+    @keyframes dance{ 0%{ margin-left:-2px } 50%{ margin-left:2px } 100%{ margin-left:-2px } }
+
+    /* Blown state */
+    .blown .flame{ opacity:0; animation:none; }
+
+    /* Controls */
+    .controls{ display:flex; gap:12px; justify-content:center; margin-top:12px }
+    .btn{ cursor:pointer; border:none; padding:12px 16px; border-radius:14px; background:#1e2a4a; color:#dfe7ff; font-weight:700; letter-spacing:.2px; box-shadow:var(--shadow); transition:transform .12s ease, opacity .2s ease; }
+    .btn:hover{ transform:translateY(-1px) }
+    .btn:active{ transform:translateY(0) scale(.98) }
+    .btn.accent{ background:linear-gradient(135deg,#6ea8ff,#a78bfa); color:white }
+
+    /* Message modal */
+    .modal{ position:fixed; inset:0; display:grid; place-items:center; background:rgba(0,0,0,.5); opacity:0; pointer-events:none; transition: opacity .35s ease; }
+    .modal.show{ opacity:1; pointer-events:auto }
+    .msg{ background:linear-gradient(180deg, #1a2240, #0f1630); border:1px solid rgba(255,255,255,.1); color:#e8eeff; width:min(560px, 92vw); border-radius:24px; padding:26px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .msg h2{ margin:4px 0 8px; font-size:28px; }
+    .msg p{ margin:0 0 14px; font-size:18px; opacity:.95 }
+    .msg .small{ opacity:.75; font-size:14px }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>HAPPY BIRTH DAY MY DEAR MENTAL FRIEND LAXMI.</h1>
+      <p class="sub">Tap <strong>ON CANDLE</strong> 💖 ➜ LAXMI ➜ 💖 ➜ </p>
+       <img src="mental.jpg" alt="mental friend" style="width: 100px; height:150px; border-radius:50%;">
+
+      <div class="stage">
+        <div class="cake" id="cake">
+          <div class="layer bottom"></div>
+          <div class="layer mid"></div>
+          <div class="layer top"></div>
+          <div class="icing"></div>
+          <div class="candles" id="candles">
+            <div class="candle">
+              <div class="wick"></div>
+              <div class="flame"></div>
+            </div>
+            <div class="candle">
+              <div class="wick"></div>
+              <div class="flame"></div>
+            </div>
+            <div class="candle">
+              <div class="wick"></div>
+              <div class="flame"></div>
+            </div>
+          </div>
+          <div class="plate"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn accent" id="btnLight">ON CANDLE</button>
+        <button class="btn" id="btnReset" title="Start again">💖REA CREATE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Modal -->
+  <div class="modal" id="modal">
+    <div class="msg">
+      <h2>Happy birth day my bestie 🎉</h2>
+      <p>You are my best friend off my life.</p>
+      <p>DATE:-23-08-2025</p>
+      <p class="small">"Laxmi, I wish you a lifetime of happiness. From your friend, Chinnu."</p>
+      <audio controls autoplay loop>
+  <source src="happy_birthday.mp3" type="audio/mpeg">
+</audio>
+      <div class="controls" style="margin-top:10px">
+        <button class="btn" id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cake = document.getElementById('cake');
+    const candles = document.getElementById('candles');
+    const btnLight = document.getElementById('btnLight');
+    const btnReset = document.getElementById('btnReset');
+
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+
+    let timer;
+
+    function lightCandles(){
+      candles.classList.remove('blown');
+      candles.classList.add('lit');
+      btnLight.disabled = true;
+      // After 3 seconds, stop the fire and show the message
+      clearTimeout(timer);
+      timer = setTimeout(()=>{
+        candles.classList.remove('lit');
+        candles.classList.add('blown');
+        openMessage();
+      }, 3000);
+    }
+
+    function resetAll(){
+      candles.classList.remove('lit','blown');
+      btnLight.disabled = false;
+      closeMessage();
+      clearTimeout(timer);
+    }
+
+    function openMessage(){
+      modal.classList.add('show');
+    }
+    function closeMessage(){
+      modal.classList.remove('show');
+    }
+
+    btnLight.addEventListener('click', lightCandles);
+    btnReset.addEventListener('click', resetAll);
+    closeModal.addEventListener('click', closeMessage);
+
+    // Optional: press Enter to light, Esc to close
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' && !btnLight.disabled) lightCandles();
+      if(e.key === 'Escape') closeMessage();
+    });
+  </script>
+</body>
+</html>
